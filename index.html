@@ -4,370 +4,163 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#542b20">
-<title>فطائر الآغا | قائمة الطعام</title>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+<title>فطائر الآغا | اطلب الآن</title>
 <style>
 *{box-sizing:border-box}
-:root{
- --brown:#542b20;
- --gold:#c28b51;
- --cream:#fffaf4;
- --text:#352820;
- --muted:#87776c;
-}
-body{
- margin:0;
- background:var(--cream);
- color:var(--text);
- font-family:'Tajawal',sans-serif;
-}
-header{
- background:linear-gradient(135deg,#3c1c15,#70402c);
- color:white;
- text-align:center;
- padding:35px 15px 30px;
- border-bottom:4px solid var(--gold);
-}
-.logo{
- width:70px;height:70px;
- margin:auto auto 12px;
- border:1px solid #d8b17d;
- border-radius:50%;
- display:grid;place-items:center;
- font-size:37px;
- background:#ffffff12;
-}
-header h1{font-size:34px;margin:5px;font-weight:800}
-header p{color:#ead7c2;margin:8px;font-size:15px}
-.header-note{
- display:inline-block;
- border:1px solid #d6ae7c;
- padding:7px 20px;
- border-radius:30px;
- margin-top:12px;
- font-size:13px;
-}
-.container{max-width:900px;margin:auto;padding:18px}
-.welcome{text-align:center;padding:24px 5px 12px}
-.welcome h2{color:var(--brown);font-size:23px;margin:0 0 8px}
-.welcome p{color:var(--muted);margin:0;font-size:14px}
-.section-head{
- display:flex;align-items:center;gap:10px;
- margin:30px 0 15px;
-}
-.section-head h2{font-size:22px;margin:0;color:var(--brown)}
-.section-head span{font-size:26px}
-.section-head:after{content:"";height:1px;background:#e5d6c7;flex:1}
-.sub-title{
- font-size:17px;
- color:#8c5634;
- margin:22px 0 12px;
- border-right:3px solid var(--gold);
- padding-right:10px;
-}
-.products{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:12px;
-}
-.product{
- background:white;
- border:1px solid #eddfd2;
- border-radius:14px;
- padding:14px;
- display:flex;
- align-items:center;
- gap:10px;
- box-shadow:0 3px 12px #542b2009;
-}
-.food-icon{
- width:48px;height:48px;
- border-radius:12px;
- background:#f8eee4;
- display:grid;place-items:center;
- font-size:27px;
- flex-shrink:0;
-}
-.info{flex:1;min-width:0}
-.info h3{font-size:15px;margin:0 0 5px;font-weight:700}
-.price{color:#a15e31;font-size:14px;font-weight:700}
-.counter{display:flex;align-items:center;gap:7px}
-.counter button{
- width:30px;height:30px;
- border:0;border-radius:9px;
- background:var(--brown);color:white;
- font-size:20px;cursor:pointer;
-}
-.counter button:active{transform:scale(.9)}
-.counter span{min-width:15px;text-align:center;font-weight:800}
-.cart{
- margin-top:35px;
- padding:20px;
- background:white;
- border:1px solid #e9d9ca;
- border-radius:18px;
- box-shadow:0 5px 20px #542b2010;
-}
-.cart h2{color:var(--brown);margin:0 0 18px;font-size:22px}
-.empty{text-align:center;color:#998b80;padding:15px}
-.cart-row{
- display:flex;justify-content:space-between;
- gap:10px;padding:10px 0;
- border-bottom:1px solid #f1e9e1;
- font-size:14px;
-}
-.total{
- display:flex;justify-content:space-between;
- padding:18px 0 8px;
- font-size:20px;font-weight:800;
- color:var(--brown);
-}
-label{display:block;font-weight:700;margin:17px 0 7px;font-size:14px}
-input,textarea{
- width:100%;padding:13px;
- border:1px solid #ddcdbf;
- border-radius:10px;
- font-family:inherit;font-size:15px;
- background:#fffdfa;color:var(--text);
-}
-input:focus,textarea:focus{outline:2px solid #c28b5160;border-color:var(--gold)}
+body{margin:0;background:#fffaf4;color:#30251f;font-family:Tahoma,Arial,sans-serif}
+header{background:#542719;color:white;padding:25px 16px;text-align:center}
+.logo{font-size:38px;margin-bottom:8px}
+header h1{margin:5px;font-size:29px}
+header p{margin:8px 0;color:#f4d9bd}
+.container{max-width:850px;margin:auto;padding:18px}
+.intro{text-align:center;padding:20px 5px}
+.intro h2{color:#713b27;margin-bottom:8px}
+.intro p{color:#77675d;font-size:14px}
+.section-title{border-right:4px solid #c47b42;padding-right:10px;margin:25px 0 15px}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.product{background:white;border:1px solid #eadfd5;border-radius:15px;padding:14px;box-shadow:0 3px 12px #55301a0b}
+.product .emoji{font-size:34px}
+.product h3{font-size:16px;margin:9px 0 5px}
+.price{color:#a15c2e;font-weight:bold;font-size:14px}
+.controls{display:flex;align-items:center;justify-content:space-between;margin-top:13px}
+.counter{display:flex;align-items:center;gap:12px}
+.counter button{width:32px;height:32px;border:0;border-radius:9px;background:#713b27;color:white;font-size:20px}
+.counter span{font-weight:bold;min-width:15px;text-align:center}
+.cart{background:#fff;border:1px solid #eadfd5;border-radius:16px;padding:18px;margin-top:25px}
+.cart h2{margin-top:0;color:#713b27}
+.cart-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee;font-size:14px}
+.total{display:flex;justify-content:space-between;font-size:19px;font-weight:bold;margin-top:17px}
+label{display:block;margin:15px 0 7px;font-size:14px;font-weight:bold}
+input,textarea{width:100%;padding:13px;border:1px solid #d9c9bd;border-radius:9px;font-family:inherit;font-size:15px;background:#fff}
 textarea{resize:vertical;min-height:75px}
-.send{
- width:100%;padding:15px;
- margin-top:22px;
- border:0;border-radius:12px;
- background:#168b50;color:white;
- font-family:inherit;font-size:17px;font-weight:800;
- cursor:pointer;
-}
-.send:disabled{opacity:.45;cursor:not-allowed}
-.send:active{transform:scale(.99)}
-.hint{text-align:center;color:var(--muted);font-size:12px;margin:12px 0 0}
-footer{
- background:var(--brown);color:#f1dfcd;
- text-align:center;padding:22px 10px;
- margin-top:35px;font-size:14px;
-}
-@media(max-width:480px){
- .products{grid-template-columns:1fr}
- .product{padding:12px}
- header h1{font-size:30px}
-}
+.send{width:100%;background:#168b50;color:white;border:0;padding:16px;border-radius:11px;font-size:17px;font-weight:bold;margin-top:20px}
+.send:disabled{opacity:.5}
+.note{text-align:center;color:#87776d;font-size:12px;margin:15px}
+footer{text-align:center;background:#542719;color:#f5dfcc;padding:20px;margin-top:30px;font-size:13px}
+@media(max-width:420px){.products{grid-template-columns:1fr}.product{display:flex;align-items:center;gap:12px}.product .emoji{font-size:30px}.product-info{flex:1}.controls{margin:0;gap:8px;flex-direction:column}}
 </style>
 </head>
-
 <body>
-
 <header>
- <div class="logo">🍕</div>
+ <div class="logo">🥐</div>
  <h1>فطائر الآغا</h1>
- <p>أشهى الفطائر والبيتزا... طعم يجمعنا</p>
- <div class="header-note">أهلاً وسهلاً بكم</div>
+ <p>طعم شهي... ومحبة في كل فطيرة ❤️</p>
 </header>
 
 <main class="container">
-
- <div class="welcome">
-  <h2>قائمة الطعام</h2>
-  <p>اختر ما تشتهي، وحدد الكمية، وأرسل طلبك مباشرة.</p>
+ <div class="intro">
+  <h2>أهلاً وسهلاً بكم</h2>
+  <p>اختر الأصناف التي ترغب بها، وحدد الكمية ووقت التجهيز، ثم أرسل طلبك مباشرة عبر واتساب.</p>
  </div>
 
- <div class="section-head">
-  <span>🥐</span>
-  <h2>قسم الفطائر</h2>
- </div>
-
- <div class="products" id="pastries"></div>
-
- <div class="section-head">
-  <span>🍕</span>
-  <h2>قسم البيتزا</h2>
- </div>
-
- <h3 class="sub-title">البيتزا العائلية</h3>
- <div class="products" id="familyPizza"></div>
-
- <h3 class="sub-title">البيتزا الوسط</h3>
- <div class="products" id="mediumPizza"></div>
+ <h2 class="section-title">قائمة الأصناف</h2>
+ <div class="products" id="products"></div>
 
  <section class="cart">
-  <h2>🛒 سلة المشتريات</h2>
-
-  <div id="cartItems">
-   <div class="empty">لم تقم بإضافة أي صنف بعد.</div>
-  </div>
-
-  <div class="total">
-   <span>المجموع الكلي</span>
-   <span id="total">0 ل.س</span>
-  </div>
+  <h2>🛒 سلة طلباتك</h2>
+  <div id="cartItems">لم تختر أي صنف بعد.</div>
+  <div class="total"><span>المجموع</span><span id="total">0</span></div>
 
   <label for="customer">اسم الزبون</label>
-  <input id="customer" type="text" placeholder="اكتب اسمك">
+  <input id="customer" placeholder="اكتب اسمك">
 
- 
-  <label for="time">وقت استلام الطلب</label>
+  <label for="time">متى تريد أن يكون الطلب جاهزاً؟</label>
   <input id="time" type="time">
 
   <label for="notes">ملاحظات إضافية</label>
-  <textarea id="notes" placeholder="أي ملاحظات تخص طلبك..."></textarea>
+  <textarea id="notes" placeholder="اكتب أي ملاحظات تريدها..."></textarea>
 
-  <button class="send" id="send" onclick="sendOrder()" disabled>
-   إرسال الطلب عبر واتساب
-  </button>
-  <p class="hint">سيتم فتح واتساب برسالة تحتوي على تفاصيل طلبك.</p>
+  <button class="send" id="send" onclick="sendOrder()" disabled>إرسال الطلب عبر واتساب</button>
+  <p class="note">يرجى مراجعة طلبك قبل الإرسال.</p>
  </section>
-
 </main>
 
-<footer>
- <strong>فطائر الآغا</strong>
- <p>شكراً لثقتكم بنا ❤️</p>
-</footer>
+<footer>فطائر الآغا © جميع الحقوق محفوظة</footer>
 
 <script>
-const WHATSAPP = "963945277468";
 const currency = "ل.س";
 
+/* الأسعار صفر مؤقتاً حتى تزودنا بالأسعار الصحيحة */
 const products = [
- {id:1,name:"جبنة سادة",price:60,icon:"🧀",group:"pastries"},
- {id:2,name:"شامية",price:60,icon:"🥐",group:"pastries"},
- {id:3,name:"سجق",price:60,icon:"🌭",group:"pastries"},
- {id:4,name:"قشقوان",price:60,icon:"🧀",group:"pastries"},
- {id:5,name:"فطائر بيتزا",price:60,icon:"🍕",group:"pastries"},
- {id:6,name:"مكسيكانو",price:60,icon:"🌶️",group:"pastries"},
- {id:7,name:"شاورما",price:75,icon:"🥙",group:"pastries"},
- {id:8,name:"زعتر",price:60,icon:"🌿",group:"pastries"},
- {id:9,name:"محمرة",price:60,icon:"🥙",group:"pastries"},
- {id:10,name:"شوكولا",price:60,icon:"🍫",group:"pastries"},
- {id:11,name:"جبنة دهن كيري",price:60,icon:"🧀",group:"pastries"},
- {id:12,name:"جبنة ومحمرة",price:60,icon:"🥙",group:"pastries"},
- {id:13,name:"محمرة وقشقوان",price:90,icon:"🧀",group:"pastries"},
- {id:14,name:"صفيحة خضار",price:60,icon:"🥬",group:"pastries"},
- {id:15,name:"دبس رمان",price:60,icon:"🍇",group:"pastries"},
-
- {id:16,name:"بيتزا عائلية خضار",price:900,icon:"🍕",group:"familyPizza"},
- {id:17,name:"بيتزا عائلية سجق",price:930,icon:"🍕",group:"familyPizza"},
- {id:18,name:"بيتزا عائلية شاورما",price:950,icon:"🍕",group:"familyPizza"},
- {id:19,name:"بيتزا عائلية مكسيكانو",price:950,icon:"🍕",group:"familyPizza"},
-
- {id:20,name:"بيتزا وسط خضار",price:750,icon:"🍕",group:"mediumPizza"},
- {id:21,name:"بيتزا وسط شاورما",price:800,icon:"🍕",group:"mediumPizza"},
- {id:22,name:"بيتزا وسط مكسيكانو",price:800,icon:"🍕",group:"mediumPizza"},
- {id:23,name:"بيتزا وسط سجق",price:770,icon:"🍕",group:"mediumPizza"}
+ {id:1,name:"فطيرة جبنة",price:0,emoji:"🧀"},
+ {id:2,name:"فطيرة زعتر",price:0,emoji:"🌿"},
+ {id:3,name:"فطيرة لحمة",price:0,emoji:"🥩"},
+ {id:4,name:"فطيرة محمرة",price:0,emoji:"🌶️"},
+ {id:5,name:"فطيرة سبانخ",price:0,emoji:"🥬"},
+ {id:6,name:"بيتزا",price:0,emoji:"🍕"},
+ {id:7,name:"بيتزا خضار",price:0,emoji:"🍕"},
+ {id:8,name:"فطيرة مشكل",price:0,emoji:"🥐"}
 ];
 
 const quantities = {};
 products.forEach(p=>quantities[p.id]=0);
 
-const money = n => n.toLocaleString("en-US") + " " + currency;
+const format = n => n.toLocaleString("ar-SY");
 
-function renderProducts(){
- ["pastries","familyPizza","mediumPizza"].forEach(group=>{
-  document.getElementById(group).innerHTML =
-  products.filter(p=>p.group===group).map(p=>`
-   <article class="product">
-    <div class="food-icon">${p.icon}</div>
-    <div class="info">
-     <h3>${p.name}</h3>
-     <div class="price">${money(p.price)}</div>
-    </div>
-    <div class="counter">
-     <button aria-label="زيادة ${p.name}" onclick="change(${p.id},1)">+</button>
-     <span id="qty-${p.id}">0</span>
-     <button aria-label="إنقاص ${p.name}" onclick="change(${p.id},-1)">−</button>
-    </div>
-   </article>
-  `).join("");
- });
+function render(){
+ const list=document.getElementById("products");
+ list.innerHTML=products.map(p=>`
+ <article class="product">
+  <div class="emoji">${p.emoji}</div>
+  <div class="product-info">
+   <h3>${p.name}</h3>
+   <div class="price">${p.price>0?format(p.price)+" "+currency:"السعر يحدد لاحقاً"}</div>
+  </div>
+  <div class="controls">
+   <div class="counter">
+    <button onclick="change(${p.id},-1)">−</button>
+    <span>${quantities[p.id]}</span>
+    <button onclick="change(${p.id},1)">+</button>
+   </div>
+  </div>
+ </article>`).join("");
+
+ let chosen=products.filter(p=>quantities[p.id]>0);
+ document.getElementById("cartItems").innerHTML=chosen.length?
+ chosen.map(p=>`<div class="cart-row"><span>${p.name} × ${quantities[p.id]}</span><b>${format(p.price*quantities[p.id])} ${currency}</b></div>`).join("")
+ :"لم تختر أي صنف بعد.";
+
+ let total=chosen.reduce((s,p)=>s+p.price*quantities[p.id],0);
+ document.getElementById("total").textContent=format(total)+" "+currency;
+ document.getElementById("send").disabled=chosen.length===0;
 }
 
 function change(id,amount){
  quantities[id]=Math.max(0,quantities[id]+amount);
- document.getElementById("qty-"+id).textContent=quantities[id];
- renderCart();
-}
-
-function renderCart(){
- const chosen=products.filter(p=>quantities[p.id]>0);
- const cart=document.getElementById("cartItems");
- const total=chosen.reduce((sum,p)=>sum+p.price*quantities[p.id],0);
-
- cart.innerHTML=chosen.length?
- chosen.map(p=>`
-  <div class="cart-row">
-   <span>${p.name} × ${quantities[p.id]}</span>
-   <strong>${money(p.price*quantities[p.id])}</strong>
-  </div>
- `).join("")
- :'<div class="empty">لم تقم بإضافة أي صنف بعد.</div>';
-
- document.getElementById("total").textContent=money(total);
- document.getElementById("send").disabled=chosen.length===0;
+ render();
 }
 
 function sendOrder(){
  const chosen=products.filter(p=>quantities[p.id]>0);
- if(!chosen.length){
-  alert("يرجى اختيار الأصناف أولاً");
-  return;
- }
+ if(!chosen.length){alert("يرجى اختيار صنف واحد على الأقل");return;}
 
  const name=document.getElementById("customer").value.trim();
- const phone=document.getElementById("phone").value.trim();
  const time=document.getElementById("time").value;
  const notes=document.getElementById("notes").value.trim();
 
- if(!name){
-  alert("يرجى كتابة اسم الزبون");
-  document.getElementById("customer").focus();
-  return;
- }
- if(!time){
-  alert("يرجى تحديد وقت استلام الطلب");
-  document.getElementById("time").focus();
-  return;
- }
+ if(!name){alert("يرجى كتابة اسمك");return;}
+ if(!time){alert("يرجى تحديد وقت تجهيز الطلب");return;}
 
- const total=chosen.reduce((sum,p)=>sum+p.price*quantities[p.id],0);
+ const total=chosen.reduce((s,p)=>s+p.price*quantities[p.id],0);
+ let message="🍕 *طلب جديد - فطائر الآغا*%0A";
+ message+="━━━━━━━━━━━━━━%0A";
+ message+="👤 الاسم: "+encodeURIComponent(name)+"%0A%0A";
+ message+="📋 *تفاصيل الطلب:*%0A";
 
- let message="🍕 طلب جديد من فطائر الآغا\n";
- message+="━━━━━━━━━━━━━━\n";
- message+="👤 اسم الزبون: "+name+"\n";
- if(phone)message+="📞 هاتف الزبون: "+phone+"\n";
- message+="\n📋 تفاصيل الطلب:\n";
+ chosen.forEach(p=>{
+  message+="• "+encodeURIComponent(p.name)+" × "+quantities[p.id]+"%0A";
+ });
 
- const pastryOrders=chosen.filter(p=>p.group==="pastries");
- const pizzaOrders=chosen.filter(p=>p.group!=="pastries");
+ message+="%0A💰 المجموع: "+format(total)+" "+currency+"%0A";
+ message+="🕒 وقت التجهيز: "+encodeURIComponent(time)+"%0A";
+ if(notes)message+="📝 ملاحظات: "+encodeURIComponent(notes)+"%0A";
+ message+="%0Aشكراً لكم.";
 
- if(pastryOrders.length){
-  message+="\n🥐 الفطائر:\n";
-  pastryOrders.forEach(p=>{
-   message+="• "+p.name+" × "+quantities[p.id]+" = "+money(p.price*quantities[p.id])+"\n";
-  });
- }
-
- if(pizzaOrders.length){
-  message+="\n🍕 البيتزا:\n";
-  pizzaOrders.forEach(p=>{
-   message+="• "+p.name+" × "+quantities[p.id]+" = "+money(p.price*quantities[p.id])+"\n";
-  });
- }
-
- message+="\n━━━━━━━━━━━━━━\n";
- message+="💰 المجموع الكلي: "+money(total)+"\n";
- message+="🕒 وقت الاستلام: "+time+"\n";
- if(notes)message+="📝 ملاحظات: "+notes+"\n";
- message+="\nشكراً لكم ❤️";
-
- const url="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(message);
- window.location.href=url;
+ const phone="963945277468";
+ window.location.href="https://wa.me/"+phone+"?text="+message;
 }
 
-renderProducts();
-renderCart();
+render();
 </script>
 </body>
 </html>
