@@ -161,7 +161,7 @@ footer{
 <body>
 
 <header>
- <div class="logo">🍕</div>
+ <div class="logo">🥐</div>
  <h1>فطائر الآغا</h1>
  <p>أشهى الفطائر والبيتزا... طعم يجمعنا</p>
  <div class="header-note">أهلاً وسهلاً بكم</div>
@@ -207,6 +207,8 @@ footer{
   <label for="customer">اسم الزبون</label>
   <input id="customer" type="text" placeholder="اكتب اسمك">
 
+  <label for="phone">رقم هاتفك</label>
+  <input id="phone" type="tel" placeholder="رقم الهاتف (اختياري)">
 
   <label for="time">وقت استلام الطلب</label>
   <input id="time" type="time">
@@ -336,6 +338,7 @@ function sendOrder(){
  let message="🍕 طلب جديد من فطائر الآغا\n";
  message+="━━━━━━━━━━━━━━\n";
  message+="👤 اسم الزبون: "+name+"\n";
+ if(phone)message+="📞 هاتف الزبون: "+phone+"\n";
  message+="\n📋 تفاصيل الطلب:\n";
 
  const pastryOrders=chosen.filter(p=>p.group==="pastries");
