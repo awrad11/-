@@ -210,6 +210,11 @@ textarea {
   margin-top: 20px;
 }
 
+.send-btn:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
 #preview {
   display: none;
   width: 100%;
@@ -316,13 +321,18 @@ footer {
     <img id="preview" alt="معاينة صورة التحويل">
 
     <p class="note">
-      يرجى إرفاق صورة التحويل. بعد فتح واتساب أرسل الصورة داخل المحادثة.
+      يجب إرفاق صورة التحويل قبل إرسال الطلب.
     </p>
   </section>
 
-  <button class="send-btn" type="button" onclick="sendOrder()">
+  <button class="send-btn" id="sendButton" type="button" onclick="sendOrder()">
     📲 إرسال الطلب عبر واتساب
   </button>
+
+  <p class="note">
+    ستظهر قائمة المشاركة في هاتفك. اختر واتساب ثم محادثة صاحب المحل.
+    تأكد من ظهور الصورة والنص قبل الضغط على إرسال.
+  </p>
 
 </main>
 
@@ -446,6 +456,13 @@ document.getElementById("transfer").addEventListener("change", function() {
   const preview = document.getElementById("preview");
 
   if (file) {
+    if (!file.type.startsWith("image/")) {
+      alert("يرجى اختيار ملف صورة صالح.");
+      this.value = "";
+      preview.style.display = "none";
+      return;
+    }
+
     preview.src = URL.createObjectURL(file);
     preview.style.display = "block";
   } else {
@@ -454,7 +471,7 @@ document.getElementById("transfer").addEventListener("change", function() {
   }
 });
 
-function sendOrder() {
+async function sendOrder() {
   const customer = document.getElementById("customer").value.trim();
   const address = document.getElementById("address").value.trim();
   const delivery = document.querySelector('input[name="delivery"]:checked');
@@ -476,6 +493,11 @@ function sendOrder() {
 
   if (!file) {
     alert("يرجى إرفاق صورة التحويل.");
+    return;
+  }
+
+  if (!file.type.startsWith("image/")) {
+    alert("الملف المرفق ليس صورة صالحة.");
     return;
   }
 
@@ -503,11 +525,39 @@ function sendOrder() {
     message += "📝 ملاحظات: " + notes + "\n";
   }
 
-  message += "\n📷 سأرفق صورة التحويل في المحادثة.";
-
   const whatsappURL =
     "https://wa.me/" + WHATSAPP_NUMBER +
     "?text=" + encodeURIComponent(message);
+
+  const shareData = {
+    title: "طلب من معجنات الآغا",
+    text: message,
+    files: [file]
+  };
+
+  const sendButton = document.getElementById("sendButton");
+
+  // مشاركة النص والصورة معاً إن كان الهاتف يدعمها
+  if (navigator.share && navigator.canShare) {
+    try {
+      if (navigator.canShare(shareData)) {
+        await navigator.share(shareData);
+        return;
+      }
+    } catch (error) {
+      if (error.name === "AbortError") {
+        return;
+      }
+
+      console.error("تعذرت مشاركة الصورة:", error);
+    }
+  }
+
+  // إذا لم يدعم الهاتف مشاركة الملفات، افتح محادثة المحل بالنص
+  alert(
+    "هاتفك أو متصفحك لا يدعم مشاركة الصورة مباشرة. " +
+    "سيتم فتح واتساب برسالة الطلب، ثم أرفق صورة التحويل يدوياً."
+  );
 
   window.location.href = whatsappURL;
 }
