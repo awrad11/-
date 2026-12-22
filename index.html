@@ -5,155 +5,245 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#542b20">
-<title>فطائر الآغا | قائمة الطعام</title>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>🍕 معجنات الآغا | قائمة الطعام</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-*{box-sizing:border-box}
-:root{
- --brown:#542b20;
- --gold:#c28b51;
- --cream:#fffaf4;
- --text:#352820;
- --muted:#87776c;
+* {
+  box-sizing: border-box;
+  font-family: 'Tajawal', sans-serif !important;
 }
-body{
- margin:0;
- background:var(--cream);
- color:var(--text);
- font-family:'Tajawal',sans-serif;
+
+body {
+  margin: 0;
+  background: #f8f3ed;
+  color: #39251d;
 }
-header{
- background:linear-gradient(135deg,#3c1c15,#70402c);
- color:white;
- text-align:center;
- padding:35px 15px 30px;
- border-bottom:4px solid var(--gold);
+
+header {
+  background: linear-gradient(135deg, #542b20, #8a5037);
+  color: white;
+  text-align: center;
+  padding: 28px 15px;
+  border-radius: 0 0 25px 25px;
 }
-.logo{
- width:70px;height:70px;
- margin:auto auto 12px;
- border:1px solid #d8b17d;
- border-radius:50%;
- display:grid;place-items:center;
- font-size:37px;
- background:#ffffff12;
+
+header h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 900;
 }
-header h1{font-size:34px;margin:5px;font-weight:800}
-header p{color:#ead7c2;margin:8px;font-size:15px}
-.header-note{
- display:inline-block;
- border:1px solid #d6ae7c;
- padding:7px 20px;
- border-radius:30px;
- margin-top:12px;
- font-size:13px;
+
+header p {
+  margin: 8px 0 0;
+  opacity: .9;
 }
-.container{max-width:900px;margin:auto;padding:18px}
-.welcome{text-align:center;padding:24px 5px 12px}
-.welcome h2{color:var(--brown);font-size:23px;margin:0 0 8px}
-.welcome p{color:var(--muted);margin:0;font-size:14px}
-.section-head{
- display:flex;align-items:center;gap:10px;
- margin:30px 0 15px;
+
+.container {
+  max-width: 850px;
+  margin: auto;
+  padding: 15px;
 }
-.section-head h2{font-size:22px;margin:0;color:var(--brown)}
-.section-head span{font-size:26px}
-.section-head:after{content:"";height:1px;background:#e5d6c7;flex:1}
-.sub-title{
- font-size:17px;
- color:#8c5634;
- margin:22px 0 12px;
- border-right:3px solid var(--gold);
- padding-right:10px;
+
+.section-title {
+  font-size: 21px;
+  font-weight: 900;
+  margin: 25px 0 12px;
+  color: #713d2a;
 }
-.products{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:12px;
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
 }
-.product{
- background:white;
- border:1px solid #eddfd2;
- border-radius:14px;
- padding:14px;
- display:flex;
- align-items:center;
- gap:10px;
- box-shadow:0 3px 12px #542b2009;
+
+.product {
+  background: white;
+  border: 1px solid #eaded3;
+  border-radius: 14px;
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
-.food-icon{
- width:48px;height:48px;
- border-radius:12px;
- background:#f8eee4;
- display:grid;place-items:center;
- font-size:27px;
- flex-shrink:0;
+
+.product-name {
+  font-weight: 800;
+  font-size: 16px;
 }
-.info{flex:1;min-width:0}
-.info h3{font-size:15px;margin:0 0 5px;font-weight:700}
-.price{color:#a15e31;font-size:14px;font-weight:700}
-.counter{display:flex;align-items:center;gap:7px}
-.counter button{
- width:30px;height:30px;
- border:0;border-radius:9px;
- background:var(--brown);color:white;
- font-size:20px;cursor:pointer;
+
+.price {
+  color: #8a5037;
+  font-weight: 800;
 }
-.counter button:active{transform:scale(.9)}
-.counter span{min-width:15px;text-align:center;font-weight:800}
-.cart{
- margin-top:35px;
- padding:20px;
- background:white;
- border:1px solid #e9d9ca;
- border-radius:18px;
- box-shadow:0 5px 20px #542b2010;
+
+.quantity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
-.cart h2{color:var(--brown);margin:0 0 18px;font-size:22px}
-.empty{text-align:center;color:#998b80;padding:15px}
-.cart-row{
- display:flex;justify-content:space-between;
- gap:10px;padding:10px 0;
- border-bottom:1px solid #f1e9e1;
- font-size:14px;
+
+.quantity button {
+  background: #713d2a;
+  color: white;
+  border: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  font-size: 21px;
+  cursor: pointer;
 }
-.total{
- display:flex;justify-content:space-between;
- padding:18px 0 8px;
- font-size:20px;font-weight:800;
- color:var(--brown);
+
+.quantity span {
+  font-weight: 800;
+  font-size: 17px;
 }
-label{display:block;font-weight:700;margin:17px 0 7px;font-size:14px}
-input,textarea{
- width:100%;padding:13px;
- border:1px solid #ddcdbf;
- border-radius:10px;
- font-family:inherit;font-size:15px;
- background:#fffdfa;color:var(--text);
+
+.card {
+  background: white;
+  border: 1px solid #eaded3;
+  border-radius: 16px;
+  padding: 16px;
+  margin-top: 18px;
 }
-input:focus,textarea:focus{outline:2px solid #c28b5160;border-color:var(--gold)}
-textarea{resize:vertical;min-height:75px}
-.send{
- width:100%;padding:15px;
- margin-top:22px;
- border:0;border-radius:12px;
- background:#168b50;color:white;
- font-family:inherit;font-size:17px;font-weight:800;
- cursor:pointer;
+
+.card h2 {
+  font-size: 20px;
+  margin: 0 0 15px;
+  color: #713d2a;
 }
-.send:disabled{opacity:.45;cursor:not-allowed}
-.send:active{transform:scale(.99)}
-.hint{text-align:center;color:var(--muted);font-size:12px;margin:12px 0 0}
-footer{
- background:var(--brown);color:#f1dfcd;
- text-align:center;padding:22px 10px;
- margin-top:35px;font-size:14px;
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee5dd;
 }
-@media(max-width:480px){
- .products{grid-template-columns:1fr}
- .product{padding:12px}
- header h1{font-size:30px}
+
+.total {
+  font-size: 21px;
+  font-weight: 900;
+  margin-top: 15px;
+  color: #713d2a;
+}
+
+label {
+  display: block;
+  font-weight: 700;
+  margin: 14px 0 7px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d9c8ba;
+  border-radius: 10px;
+  background: #fffdfb;
+  font-size: 16px;
+  outline: none;
+}
+
+input:focus, textarea:focus {
+  border-color: #8a5037;
+}
+
+textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+.delivery-options {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.delivery-option {
+  flex: 1;
+  border: 1px solid #d9c8ba;
+  border-radius: 11px;
+  padding: 13px;
+  background: #fffdfb;
+  text-align: center;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.delivery-option input {
+  width: auto;
+  margin-left: 5px;
+  accent-color: #713d2a;
+}
+
+.cash-card {
+  background: #fff8ee;
+  border: 1px dashed #b78c6c;
+  border-radius: 12px;
+  padding: 13px;
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+
+.copy-btn, .send-btn {
+  border: 0;
+  border-radius: 11px;
+  padding: 13px 18px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.copy-btn {
+  background: #ead9c9;
+  color: #542b20;
+  margin-top: 10px;
+}
+
+.send-btn {
+  width: 100%;
+  background: #218c4b;
+  color: white;
+  margin-top: 20px;
+}
+
+#preview {
+  display: none;
+  width: 100%;
+  max-height: 250px;
+  object-fit: contain;
+  border-radius: 12px;
+  margin-top: 12px;
+}
+
+.note {
+  color: #806b5d;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: 8px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px 10px;
+  color: #806b5d;
+}
+
+@media (max-width: 420px) {
+  .products {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .product {
+    padding: 10px;
+  }
+
+  .product-name {
+    font-size: 14px;
+  }
 }
 </style>
 </head>
@@ -161,215 +251,277 @@ footer{
 <body>
 
 <header>
- <div class="logo">🍕</div>
- <h1>فطائر الآغا</h1>
- <p>أشهى الفطائر والبيتزا... طعم يجمعنا</p>
- <div class="header-note">أهلاً وسهلاً بكم</div>
+  <h1>🍕 معجنات الآغا</h1>
+  <p>أطيب المعجنات والبيتزا… اطلب الآن</p>
 </header>
 
 <main class="container">
 
- <div class="welcome">
-  <h2>قائمة الطعام</h2>
-  <p>اختر ما تشتهي، وحدد الكمية، وأرسل طلبك مباشرة.</p>
- </div>
+  <div class="section-title">🥐 قائمة الفطائر</div>
+  <div class="products" id="pies"></div>
 
- <div class="section-head">
-  <span>🥐</span>
-  <h2>قسم الفطائر</h2>
- </div>
+  <div class="section-title">🍕 البيتزا العائلية والوسط</div>
+  <div class="products" id="pizzas"></div>
 
- <div class="products" id="pastries"></div>
+  <section class="card">
+    <h2>🛒 سلة الطلبات</h2>
+    <div id="cart">
+      <p class="note">لم تقم بإضافة أي صنف بعد.</p>
+    </div>
+    <div class="total" id="total">الإجمالي: 0 ل.س</div>
+  </section>
 
- <div class="section-head">
-  <span>🍕</span>
-  <h2>قسم البيتزا</h2>
- </div>
+  <section class="card">
+    <h2>👤 معلومات الزبون</h2>
 
- <h3 class="sub-title">البيتزا العائلية</h3>
- <div class="products" id="familyPizza"></div>
+    <label for="customer">اسم الزبون</label>
+    <input id="customer" type="text" placeholder="أدخل اسمك">
 
- <h3 class="sub-title">البيتزا الوسط</h3>
- <div class="products" id="mediumPizza"></div>
+    <label for="address">عنوان التوصيل</label>
+    <input id="address" type="text" placeholder="أدخل عنوانك">
 
- <section class="cart">
-  <h2>🛒 سلة المشتريات</h2>
+    <label>🛵 خيار التوصيل</label>
+    <div class="delivery-options">
+      <label class="delivery-option">
+        <input type="radio" name="delivery" value="نعم">
+        نعم
+      </label>
 
-  <div id="cartItems">
-   <div class="empty">لم تقم بإضافة أي صنف بعد.</div>
-  </div>
+      <label class="delivery-option">
+        <input type="radio" name="delivery" value="لا">
+        لا
+      </label>
+    </div>
 
-  <div class="total">
-   <span>المجموع الكلي</span>
-   <span id="total">0 ل.س</span>
-  </div>
+    <label for="time">⏰ وقت تجهيز الطلب</label>
+    <input id="time" type="time">
 
-  <label for="customer">اسم الزبون</label>
-  <input id="customer" type="text" placeholder="اكتب اسمك">
+    <label for="notes">📝 ملاحظات إضافية</label>
+    <textarea id="notes" placeholder="أي ملاحظات ترغب بإضافتها..."></textarea>
+  </section>
 
-  <label for="phone">رقم هاتفك</label>
-  <input id="phone" type="tel" placeholder="رقم الهاتف (اختياري)">
+  <section class="card">
+    <h2>💳 الدفع عبر شام كاش</h2>
+    <div class="cash-card">
+      <strong>حساب شام كاش:</strong>
+      <div id="cashNumber">a8c5de347e4fdee3166e692d66fbb37d</div>
+      <button class="copy-btn" onclick="copyCash()">نسخ رقم الحساب</button>
+    </div>
 
-  <label for="time">وقت استلام الطلب</label>
-  <input id="time" type="time">
+    <label for="transfer">📷 إرفاق صورة التحويل</label>
+    <input type="file" id="transfer" accept="image/*">
+    <img id="preview" alt="معاينة صورة التحويل">
 
-  <label for="notes">ملاحظات إضافية</label>
-  <textarea id="notes" placeholder="أي ملاحظات تخص طلبك..."></textarea>
+    <p class="note">
+      يرجى إرفاق صورة التحويل قبل إرسال الطلب.
+    </p>
+  </section>
 
-  <button class="send" id="send" onclick="sendOrder()" disabled>
-   إرسال الطلب عبر واتساب
+  <button class="send-btn" onclick="sendOrder()">
+    إرسال الطلب عبر واتساب
   </button>
-  <p class="hint">سيتم فتح واتساب برسالة تحتوي على تفاصيل طلبك.</p>
- </section>
+
+  <p class="note">
+    عند مشاركة صورة التحويل، اختر واتساب ثم محادثة معجنات الآغا.
+    إذا لم يدعم هاتفك مشاركة الصورة، يمكنك إرسال الطلب أولاً وإرفاق الصورة يدوياً.
+  </p>
 
 </main>
 
 <footer>
- <strong>فطائر الآغا</strong>
- <p>شكراً لثقتكم بنا ❤️</p>
+  🍕 معجنات الآغا — صحتين وعافية
 </footer>
 
 <script>
-const WHATSAPP = "963945277468";
-const currency = "ل.س";
-
 const products = [
- {id:1,name:"جبنة سادة",price:60,icon:"🧀",group:"pastries"},
- {id:2,name:"شامية",price:60,icon:"🥐",group:"pastries"},
- {id:3,name:"سجق",price:60,icon:"🌭",group:"pastries"},
- {id:4,name:"قشقوان",price:60,icon:"🧀",group:"pastries"},
- {id:5,name:"فطائر بيتزا",price:60,icon:"🍕",group:"pastries"},
- {id:6,name:"مكسيكانو",price:60,icon:"🌶️",group:"pastries"},
- {id:7,name:"شاورما",price:75,icon:"🥙",group:"pastries"},
- {id:8,name:"زعتر",price:60,icon:"🌿",group:"pastries"},
- {id:9,name:"محمرة",price:60,icon:"🥙",group:"pastries"},
- {id:10,name:"شوكولا",price:60,icon:"🍫",group:"pastries"},
- {id:11,name:"جبنة دهن كيري",price:60,icon:"🧀",group:"pastries"},
- {id:12,name:"جبنة ومحمرة",price:60,icon:"🥙",group:"pastries"},
- {id:13,name:"محمرة وقشقوان",price:90,icon:"🧀",group:"pastries"},
- {id:14,name:"صفيحة خضار",price:60,icon:"🥬",group:"pastries"},
- {id:15,name:"دبس رمان",price:60,icon:"🍇",group:"pastries"},
+  {name:"جبنة سادة",price:60,group:"pies"},
+  {name:"شامية",price:60,group:"pies"},
+  {name:"سجق",price:60,group:"pies"},
+  {name:"قشقوان",price:60,group:"pies"},
+  {name:"فطائر بيتزا",price:60,group:"pies"},
+  {name:"بيتزا حجم أكبر",price:100,group:"pies"},
+  {name:"مكسيكانو",price:60,group:"pies"},
+  {name:"شاورما",price:75,group:"pies"},
+  {name:"زعتر",price:60,group:"pies"},
+  {name:"محمرة",price:60,group:"pies"},
+  {name:"شوكولا",price:60,group:"pies"},
+  {name:"جبنة دهن كيري",price:60,group:"pies"},
+  {name:"جبنة ومحمرة",price:60,group:"pies"},
+  {name:"محمرة وقشقوان",price:90,group:"pies"},
+  {name:"صفيحة خضار",price:60,group:"pies"},
+  {name:"دبس رمان",price:60,group:"pies"},
 
- {id:16,name:"بيتزا عائلية خضار",price:900,icon:"🍕",group:"familyPizza"},
- {id:17,name:"بيتزا عائلية سجق",price:930,icon:"🍕",group:"familyPizza"},
- {id:18,name:"بيتزا عائلية شاورما",price:950,icon:"🍕",group:"familyPizza"},
- {id:19,name:"بيتزا عائلية مكسيكانو",price:950,icon:"🍕",group:"familyPizza"},
-
- {id:20,name:"بيتزا وسط خضار",price:750,icon:"🍕",group:"mediumPizza"},
- {id:21,name:"بيتزا وسط شاورما",price:800,icon:"🍕",group:"mediumPizza"},
- {id:22,name:"بيتزا وسط مكسيكانو",price:800,icon:"🍕",group:"mediumPizza"},
- {id:23,name:"بيتزا وسط سجق",price:770,icon:"🍕",group:"mediumPizza"}
+  {name:"بيتزا عائلي خضار",price:900,group:"pizzas"},
+  {name:"بيتزا عائلي سجق",price:930,group:"pizzas"},
+  {name:"بيتزا عائلي شاورما",price:950,group:"pizzas"},
+  {name:"بيتزا عائلي مكسيكانو",price:950,group:"pizzas"},
+  {name:"بيتزا وسط خضار",price:750,group:"pizzas"},
+  {name:"بيتزا وسط شاورما",price:800,group:"pizzas"},
+  {name:"بيتزا وسط مكسيكانو",price:800,group:"pizzas"},
+  {name:"بيتزا وسط سجق",price:770,group:"pizzas"}
 ];
 
 const quantities = {};
-products.forEach(p=>quantities[p.id]=0);
 
-const money = n => n.toLocaleString("en-US") + " " + currency;
-
-function renderProducts(){
- ["pastries","familyPizza","mediumPizza"].forEach(group=>{
-  document.getElementById(group).innerHTML =
-  products.filter(p=>p.group===group).map(p=>`
-   <article class="product">
-    <div class="food-icon">${p.icon}</div>
-    <div class="info">
-     <h3>${p.name}</h3>
-     <div class="price">${money(p.price)}</div>
-    </div>
-    <div class="counter">
-     <button aria-label="زيادة ${p.name}" onclick="change(${p.id},1)">+</button>
-     <span id="qty-${p.id}">0</span>
-     <button aria-label="إنقاص ${p.name}" onclick="change(${p.id},-1)">−</button>
-    </div>
-   </article>
-  `).join("");
- });
+function formatPrice(price) {
+  return price.toLocaleString("en-US") + " ل.س";
 }
 
-function change(id,amount){
- quantities[id]=Math.max(0,quantities[id]+amount);
- document.getElementById("qty-"+id).textContent=quantities[id];
- renderCart();
-}
+function renderProducts() {
+  products.forEach((product,index) => {
+    quantities[index] = 0;
 
-function renderCart(){
- const chosen=products.filter(p=>quantities[p.id]>0);
- const cart=document.getElementById("cartItems");
- const total=chosen.reduce((sum,p)=>sum+p.price*quantities[p.id],0);
+    const div = document.createElement("div");
+    div.className = "product";
 
- cart.innerHTML=chosen.length?
- chosen.map(p=>`
-  <div class="cart-row">
-   <span>${p.name} × ${quantities[p.id]}</span>
-   <strong>${money(p.price*quantities[p.id])}</strong>
-  </div>
- `).join("")
- :'<div class="empty">لم تقم بإضافة أي صنف بعد.</div>';
+    div.innerHTML = `
+      <div class="product-name">${product.name}</div>
+      <div class="price">${formatPrice(product.price)}</div>
+      <div class="quantity">
+        <button type="button" onclick="changeQty(${index},1)">+</button>
+        <span id="qty-${index}">0</span>
+        <button type="button" onclick="changeQty(${index},-1)">−</button>
+      </div>
+    `;
 
- document.getElementById("total").textContent=money(total);
- document.getElementById("send").disabled=chosen.length===0;
-}
-
-function sendOrder(){
- const chosen=products.filter(p=>quantities[p.id]>0);
- if(!chosen.length){
-  alert("يرجى اختيار الأصناف أولاً");
-  return;
- }
-
- const name=document.getElementById("customer").value.trim();
- const phone=document.getElementById("phone").value.trim();
- const time=document.getElementById("time").value;
- const notes=document.getElementById("notes").value.trim();
-
- if(!name){
-  alert("يرجى كتابة اسم الزبون");
-  document.getElementById("customer").focus();
-  return;
- }
- if(!time){
-  alert("يرجى تحديد وقت استلام الطلب");
-  document.getElementById("time").focus();
-  return;
- }
-
- const total=chosen.reduce((sum,p)=>sum+p.price*quantities[p.id],0);
-
- let message="🍕 طلب جديد من فطائر الآغا\n";
- message+="━━━━━━━━━━━━━━\n";
- message+="👤 اسم الزبون: "+name+"\n";
- if(phone)message+="📞 هاتف الزبون: "+phone+"\n";
- message+="\n📋 تفاصيل الطلب:\n";
-
- const pastryOrders=chosen.filter(p=>p.group==="pastries");
- const pizzaOrders=chosen.filter(p=>p.group!=="pastries");
-
- if(pastryOrders.length){
-  message+="\n🥐 الفطائر:\n";
-  pastryOrders.forEach(p=>{
-   message+="• "+p.name+" × "+quantities[p.id]+" = "+money(p.price*quantities[p.id])+"\n";
+    document.getElementById(product.group).appendChild(div);
   });
- }
+}
 
- if(pizzaOrders.length){
-  message+="\n🍕 البيتزا:\n";
-  pizzaOrders.forEach(p=>{
-   message+="• "+p.name+" × "+quantities[p.id]+" = "+money(p.price*quantities[p.id])+"\n";
+function changeQty(index,amount) {
+  quantities[index] = Math.max(0, quantities[index] + amount);
+  document.getElementById("qty-" + index).textContent = quantities[index];
+  updateOrder();
+}
+
+function updateOrder() {
+  const cart = document.getElementById("cart");
+  cart.innerHTML = "";
+
+  let total = 0;
+  let hasItems = false;
+
+  products.forEach((product,index) => {
+    const qty = quantities[index];
+
+    if (qty > 0) {
+      hasItems = true;
+      const subtotal = qty * product.price;
+      total += subtotal;
+
+      const item = document.createElement("div");
+      item.className = "cart-item";
+      item.textContent =
+        product.name + " × " + qty + " — " + formatPrice(subtotal);
+
+      cart.appendChild(item);
+    }
   });
- }
 
- message+="\n━━━━━━━━━━━━━━\n";
- message+="💰 المجموع الكلي: "+money(total)+"\n";
- message+="🕒 وقت الاستلام: "+time+"\n";
- if(notes)message+="📝 ملاحظات: "+notes+"\n";
- message+="\nشكراً لكم ❤️";
+  if (!hasItems) {
+    cart.innerHTML = '<p class="note">لم تقم بإضافة أي صنف بعد.</p>';
+  }
 
- const url="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(message);
- window.location.href=url;
+  document.getElementById("total").textContent =
+    "الإجمالي: " + formatPrice(total);
+
+  return total;
+}
+
+function copyCash() {
+  const number = document.getElementById("cashNumber").textContent;
+
+  navigator.clipboard.writeText(number)
+    .then(() => alert("تم نسخ رقم حساب شام كاش"))
+    .catch(() => alert("تعذر النسخ، يرجى نسخ الرقم يدوياً"));
+}
+
+document.getElementById("transfer").addEventListener("change", function() {
+  const file = this.files[0];
+  const preview = document.getElementById("preview");
+
+  if (file) {
+    preview.src = URL.createObjectURL(file);
+    preview.style.display = "block";
+  } else {
+    preview.removeAttribute("src");
+    preview.style.display = "none";
+  }
+});
+
+async function sendOrder() {
+  const customer = document.getElementById("customer").value.trim();
+  const address = document.getElementById("address").value.trim();
+  const delivery = document.querySelector('input[name="delivery"]:checked');
+  const time = document.getElementById("time").value;
+  const notes = document.getElementById("notes").value.trim();
+  const file = document.getElementById("transfer").files[0];
+
+  const total = updateOrder();
+
+  if (!customer || !address || !time || !delivery) {
+    alert("يرجى إدخال الاسم والعنوان ووقت التجهيز واختيار خيار التوصيل.");
+    return;
+  }
+
+  if (total === 0) {
+    alert("يرجى اختيار صنف واحد على الأقل.");
+    return;
+  }
+
+  if (!file) {
+    alert("يرجى إرفاق صورة التحويل.");
+    return;
+  }
+
+  let message = "🍕 *طلب جديد من معجنات الآغا*\n\n";
+  message += "👤 اسم الزبون: " + customer + "\n";
+  message += "📍 العنوان: " + address + "\n";
+  message += "🛵 خيار التوصيل: " + delivery.value + "\n";
+  message += "⏰ وقت التجهيز: " + time + "\n\n";
+  message += "🛒 *تفاصيل الطلب:*\n";
+
+  products.forEach((product,index) => {
+    if (quantities[index] > 0) {
+      message += "• " + product.name +
+        " × " + quantities[index] +
+        " = " + formatPrice(product.price * quantities[index]) + "\n";
+    }
+  });
+
+  message += "\n💰 *الإجمالي: " + formatPrice(total) + "*\n";
+  message += "💳 الدفع: شام كاش\n";
+  message += "📷 صورة التحويل مرفقة";
+
+  if (notes) {
+    message += "\n📝 ملاحظات: " + notes;
+  }
+
+  const whatsappURL =
+    "https://wa.me/963945277468?text=" + encodeURIComponent(message);
+
+  if (navigator.canShare && navigator.canShare({files:[file]})) {
+    try {
+      await navigator.share({
+        files: [file],
+        title: "طلب من معجنات الآغا",
+        text: message
+      });
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        window.open(whatsappURL, "_blank");
+        alert("تم فتح واتساب برسالة الطلب. يرجى إرفاق صورة التحويل يدوياً.");
+      }
+    }
+  } else {
+    window.open(whatsappURL, "_blank");
+    alert("تم فتح واتساب برسالة الطلب. يرجى إرفاق صورة التحويل يدوياً.");
+  }
 }
 
 renderProducts();
-renderCart();
+updateOrder();
 </script>
+
 </body>
 </html>
