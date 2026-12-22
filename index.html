@@ -210,25 +210,11 @@ textarea {
   margin-top: 20px;
 }
 
-.send-btn:disabled {
-  opacity: .6;
-  cursor: wait;
-}
-
-#preview {
-  display: none;
-  width: 100%;
-  max-height: 250px;
-  object-fit: contain;
-  border-radius: 12px;
-  margin-top: 12px;
-}
-
 .note {
   color: #806b5d;
-  font-size: 13px;
-  line-height: 1.7;
-  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.9;
+  margin-top: 13px;
 }
 
 footer {
@@ -262,12 +248,15 @@ footer {
 
 <main class="container">
 
+  <!-- قائمة الفطائر -->
   <div class="section-title">🥐 قائمة الفطائر</div>
   <div class="products" id="pies"></div>
 
+  <!-- قائمة البيتزا -->
   <div class="section-title">🍕 البيتزا العائلية والوسط</div>
   <div class="products" id="pizzas"></div>
 
+  <!-- سلة الطلبات -->
   <section class="card">
     <h2>🛒 سلة الطلبات</h2>
     <div id="cart">
@@ -276,6 +265,7 @@ footer {
     <div class="total" id="total">الإجمالي: 0 ل.س</div>
   </section>
 
+  <!-- معلومات الزبون -->
   <section class="card">
     <h2>👤 معلومات الزبون</h2>
 
@@ -286,6 +276,7 @@ footer {
     <input id="address" type="text" placeholder="أدخل عنوانك">
 
     <label>🛵 خيار التوصيل</label>
+
     <div class="delivery-options">
       <label class="delivery-option">
         <input type="radio" name="delivery" value="نعم">
@@ -305,34 +296,32 @@ footer {
     <textarea id="notes" placeholder="أي ملاحظات ترغب بإضافتها..."></textarea>
   </section>
 
+  <!-- الدفع عبر شام كاش -->
   <section class="card">
     <h2>💳 الدفع عبر شام كاش</h2>
 
     <div class="cash-card">
       <strong>حساب شام كاش:</strong>
-      <div id="cashNumber">a8c5de347e4fdee3166e692d66fbb37d</div>
+
+      <div id="cashNumber">
+        a8c5de347e4fdee3166e692d66fbb37d
+      </div>
+
       <button class="copy-btn" type="button" onclick="copyCash()">
         نسخ رقم الحساب
       </button>
     </div>
 
-    <label for="transfer">📷 إرفاق صورة التحويل</label>
-    <input type="file" id="transfer" accept="image/*">
-    <img id="preview" alt="معاينة صورة التحويل">
-
     <p class="note">
-      يجب إرفاق صورة التحويل قبل إرسال الطلب.
+      📌 يرجى إرفاق صورة فاتورة التحويل التي قمت بدفعها عبر شام كاش،
+      وإرسالها إلينا عبر واتساب، ليتم التأكد من عملية الدفع وتأكيد الطلبية.
     </p>
   </section>
 
-  <button class="send-btn" id="sendButton" type="button" onclick="sendOrder()">
+  <!-- إرسال الطلب -->
+  <button class="send-btn" type="button" onclick="sendOrder()">
     📲 إرسال الطلب عبر واتساب
   </button>
-
-  <p class="note">
-    ستظهر قائمة المشاركة في هاتفك. اختر واتساب ثم محادثة صاحب المحل.
-    تأكد من ظهور الصورة والنص قبل الضغط على إرسال.
-  </p>
 
 </main>
 
@@ -342,8 +331,10 @@ footer {
 
 <script>
 
+// رقم واتساب صاحب المحل
 const WHATSAPP_NUMBER = "963945277468";
 
+// الأصناف والأسعار
 const products = [
   {name:"جبنة سادة",price:60,group:"pies"},
   {name:"شامية",price:60,group:"pies"},
@@ -372,12 +363,15 @@ const products = [
   {name:"بيتزا وسط سجق",price:770,group:"pizzas"}
 ];
 
+// كميات الأصناف
 const quantities = {};
 
+// تنسيق الأسعار
 function formatPrice(price) {
   return price.toLocaleString("en-US") + " ل.س";
 }
 
+// عرض المنتجات
 function renderProducts() {
   products.forEach((product,index) => {
     quantities[index] = 0;
@@ -388,6 +382,7 @@ function renderProducts() {
     div.innerHTML = `
       <div class="product-name">${product.name}</div>
       <div class="price">${formatPrice(product.price)}</div>
+
       <div class="quantity">
         <button type="button" onclick="changeQty(${index},1)">+</button>
         <span id="qty-${index}">0</span>
@@ -399,12 +394,17 @@ function renderProducts() {
   });
 }
 
+// تغيير الكمية
 function changeQty(index,amount) {
   quantities[index] = Math.max(0, quantities[index] + amount);
-  document.getElementById("qty-" + index).textContent = quantities[index];
+
+  document.getElementById("qty-" + index).textContent =
+    quantities[index];
+
   updateOrder();
 }
 
+// تحديث السلة والإجمالي
 function updateOrder() {
   const cart = document.getElementById("cart");
   cart.innerHTML = "";
@@ -417,20 +417,24 @@ function updateOrder() {
 
     if (qty > 0) {
       hasItems = true;
+
       const subtotal = qty * product.price;
       total += subtotal;
 
       const item = document.createElement("div");
       item.className = "cart-item";
+
       item.textContent =
-        product.name + " × " + qty + " — " + formatPrice(subtotal);
+        product.name + " × " + qty +
+        " — " + formatPrice(subtotal);
 
       cart.appendChild(item);
     }
   });
 
   if (!hasItems) {
-    cart.innerHTML = '<p class="note">لم تقم بإضافة أي صنف بعد.</p>';
+    cart.innerHTML =
+      '<p class="note">لم تقم بإضافة أي صنف بعد.</p>';
   }
 
   document.getElementById("total").textContent =
@@ -439,8 +443,10 @@ function updateOrder() {
   return total;
 }
 
+// نسخ حساب شام كاش
 function copyCash() {
-  const number = document.getElementById("cashNumber").textContent;
+  const number =
+    document.getElementById("cashNumber").textContent.trim();
 
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(number)
@@ -451,36 +457,27 @@ function copyCash() {
   }
 }
 
-document.getElementById("transfer").addEventListener("change", function() {
-  const file = this.files[0];
-  const preview = document.getElementById("preview");
+// إرسال الطلب مباشرة إلى واتساب
+function sendOrder() {
 
-  if (file) {
-    if (!file.type.startsWith("image/")) {
-      alert("يرجى اختيار ملف صورة صالح.");
-      this.value = "";
-      preview.style.display = "none";
-      return;
-    }
+  const customer =
+    document.getElementById("customer").value.trim();
 
-    preview.src = URL.createObjectURL(file);
-    preview.style.display = "block";
-  } else {
-    preview.removeAttribute("src");
-    preview.style.display = "none";
-  }
-});
+  const address =
+    document.getElementById("address").value.trim();
 
-async function sendOrder() {
-  const customer = document.getElementById("customer").value.trim();
-  const address = document.getElementById("address").value.trim();
-  const delivery = document.querySelector('input[name="delivery"]:checked');
-  const time = document.getElementById("time").value;
-  const notes = document.getElementById("notes").value.trim();
-  const file = document.getElementById("transfer").files[0];
+  const delivery =
+    document.querySelector('input[name="delivery"]:checked');
+
+  const time =
+    document.getElementById("time").value;
+
+  const notes =
+    document.getElementById("notes").value.trim();
 
   const total = updateOrder();
 
+  // التحقق من البيانات
   if (!customer || !address || !time || !delivery) {
     alert("يرجى إدخال الاسم والعنوان ووقت التجهيز واختيار خيار التوصيل.");
     return;
@@ -491,16 +488,7 @@ async function sendOrder() {
     return;
   }
 
-  if (!file) {
-    alert("يرجى إرفاق صورة التحويل.");
-    return;
-  }
-
-  if (!file.type.startsWith("image/")) {
-    alert("الملف المرفق ليس صورة صالحة.");
-    return;
-  }
-
+  // تجهيز رسالة الطلب
   let message = "🍕 *طلب جديد من معجنات الآغا*\n\n";
 
   message += "👤 اسم الزبون: " + customer + "\n";
@@ -512,56 +500,34 @@ async function sendOrder() {
 
   products.forEach((product,index) => {
     if (quantities[index] > 0) {
-      message += "• " + product.name +
+      message +=
+        "• " + product.name +
         " × " + quantities[index] +
-        " = " + formatPrice(product.price * quantities[index]) + "\n";
+        " = " +
+        formatPrice(product.price * quantities[index]) +
+        "\n";
     }
   });
 
   message += "\n💰 *الإجمالي: " + formatPrice(total) + "*\n";
   message += "💳 الدفع: شام كاش\n";
+  message += "📷 سأرسل صورة فاتورة التحويل عبر واتساب لتأكيد الطلبية.";
 
   if (notes) {
-    message += "📝 ملاحظات: " + notes + "\n";
+    message += "\n📝 ملاحظات: " + notes;
   }
 
+  // فتح محادثة واتساب مباشرة
   const whatsappURL =
-    "https://wa.me/" + WHATSAPP_NUMBER +
-    "?text=" + encodeURIComponent(message);
-
-  const shareData = {
-    title: "طلب من معجنات الآغا",
-    text: message,
-    files: [file]
-  };
-
-  const sendButton = document.getElementById("sendButton");
-
-  // مشاركة النص والصورة معاً إن كان الهاتف يدعمها
-  if (navigator.share && navigator.canShare) {
-    try {
-      if (navigator.canShare(shareData)) {
-        await navigator.share(shareData);
-        return;
-      }
-    } catch (error) {
-      if (error.name === "AbortError") {
-        return;
-      }
-
-      console.error("تعذرت مشاركة الصورة:", error);
-    }
-  }
-
-  // إذا لم يدعم الهاتف مشاركة الملفات، افتح محادثة المحل بالنص
-  alert(
-    "هاتفك أو متصفحك لا يدعم مشاركة الصورة مباشرة. " +
-    "سيتم فتح واتساب برسالة الطلب، ثم أرفق صورة التحويل يدوياً."
-  );
+    "https://wa.me/" +
+    WHATSAPP_NUMBER +
+    "?text=" +
+    encodeURIComponent(message);
 
   window.location.href = whatsappURL;
 }
 
+// تشغيل الموقع
 renderProducts();
 updateOrder();
 
